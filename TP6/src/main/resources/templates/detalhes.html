@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>Detalhes da solicitação</title>
+	</head>
+	
+	<body>
+		<h3>Alunos: Bruno Antonio Wai Lu e Marcelo Azevedo</h3>
+		<h1>Detalhes da solicitação</h1>
+
+		<p><b>ID:</b> <span th:text="${solicitacao.id}"></span></p>
+		<p><b>Solicitante:</b> <span th:text="${solicitacao.nome}"></span></p>
+		<p><b>E-mail:</b> <span th:text="${solicitacao.email}"></span></p>
+		<p><b>Título:</b> <span th:text="${solicitacao.titulo}"></span></p>
+		<p><b>Categoria:</b> <span th:text="${solicitacao.categoria}"></span></p>
+		<p><b>Prioridade:</b> <span th:text="${solicitacao.prioridade}"></span></p>
+		<p><b>Status atual:</b> <span th:text="${solicitacao.status}"></span></p>
+
+		<h2>Alterar status</h2>
+
+		<form th:action="@{'/solicitacoes/' + ${solicitacao.id} + '/status'}" method="post">
+			<label for="status">Novo status:</label>
+			<select id="status" name="status">
+				<option value="Aberta" th:selected="${solicitacao.status == 'Aberta'}">Aberta</option>
+				<option value="Em andamento" th:selected="${solicitacao.status == 'Em andamento'}">Em andamento</option>
+				<option value="Concluída" th:selected="${solicitacao.status == 'Concluída'}">Concluída</option>
+			</select>
+			<button type="submit">Alterar</button>
+		</form>
+
+		<br>
+		<p><a href="/solicitacoes">Voltar para a lista</a></p>
+	</body>
+</html>

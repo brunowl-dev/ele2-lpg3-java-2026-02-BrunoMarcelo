@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>Lista de solicitações</title>
+	</head>
+	
+	<body>
+		<h3><i>Alunos: Bruno Antonio Wai Lu e Marcelo Azevedo</i></h3>
+		<h1>Solicitações cadastradas</h1>
+
+		<p><a href="/solicitacoes/nova">Nova solicitação</a></p>
+
+		<table border="1">
+			<tr>
+				<th>ID</th>
+				<th>Título</th>
+				<th>Solicitante</th>
+				<th>E-mail</th>
+				<th>Categoria</th>
+				<th>Prioridade</th>
+				<th>Status</th>
+
+			</tr>
+			<tr th:each="s : ${solicitacoes}">
+				<td th:text="${s.id}"></td>
+				<td th:text="${s.titulo}"></td>
+				<td th:text="${s.nome}"></td>
+				<td th:text="${s.email}"></td>
+				<td th:text="${s.categoria}"></td>
+				<td th:text="${s.prioridade}"></td>
+				<td th:text="${s.status}"></td>
+				<td><a th:href="@{'/solicitacoes/' + ${s.id}}">Ver detalhes</a></td>
+			</tr>
+		</table>
+	</body>
+</html>
